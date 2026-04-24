@@ -21,8 +21,13 @@ class ModerationAgent:
         updated = dict(state)
         updated["moderation_result"] = result
         if not result.is_relevant:
-            updated["final_answer"] = f"Запрос отклонен guardrail-агентом: {result.reason}"
-            updated["messages"] = [*state["messages"], AIMessage(content=updated["final_answer"])]
+            updated["final_answer"] = (
+                f"Запрос отклонен guardrail-агентом: {result.reason}"
+            )
+            updated["messages"] = [
+                *state["messages"],
+                AIMessage(content=updated["final_answer"]),
+            ]
         return updated
 
 
